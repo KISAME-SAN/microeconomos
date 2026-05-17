@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      // Early fix for "Cannot set property fetch of #<Window> which has only a getter"
+      // This provides a dummy setter to prevent errors when libraries try to overwrite fetch.
+      (function() {
+        try {
+          const win = window;
+          const originalFetch = win.fetch;
+          
+          // Try to redefine as an accessor with a dummy setter
+          Object.defineProperty(win, 'fetch', {
+            get: function() { return originalFetch; },
+            set: function(v) { 
+              console.warn('Blocking attempt to overwrite window.fetch');
+              // We ignore the set to keep the original fetch and avoid the error
+            },
+            configurable: true,
+            enumerable: true
+          });
+        } catch (e) {
+          // Fallback: try to make it writable if the above failed
+          try {
+            Object.defineProperty(window, 'fetch', {
+              value: window.fetch,
+              writable: true,
+              configurable: true
+            });
+          } catch (e2) {}
+        }
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cours de Microéconomie</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

@@ -1,0 +1,6 @@
+{
+  "name": "Cours de Microéconomie",
+  "description": "Un support de cours interactif sur la microéconomie du consommateur.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
